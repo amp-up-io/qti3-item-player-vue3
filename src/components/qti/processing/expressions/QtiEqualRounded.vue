@@ -168,9 +168,6 @@ export default {
       expressions.forEach((expression) => {
         if (expression.component === null) return
         const node = expression.component.proxy
-        if (!qtiProcessing.isBaseTypeNumeric(node.getBaseType())) {
-          throw new QtiValidationException('Expressions must be a numeric base-type')
-        }
         if (node.getCardinality() !== 'single') {
           throw new QtiValidationException('Expressions must be cardinality="single"')
         }
@@ -199,6 +196,11 @@ export default {
           this.setValue(qtiProcessing.nullValue())
           console.log('[EqualRounded][Exp1][Exp2][Value]', (firstValue === null ? null : firstValue.valueOf()), (secondValue === null ? null : secondValue.valueOf()), this.getValue())
           return this.getValue()
+        }
+
+        if (!qtiProcessing.isBaseTypeNumeric(this.expressions[0].getBaseType()) ||
+            !qtiProcessing.isBaseTypeNumeric(this.expressions[1].getBaseType())) {
+          throw new QtiEvaluationException('Expressions must be a numeric base-type')
         }
 
         // 2. Compare the rounded expressions
