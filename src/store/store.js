@@ -601,7 +601,7 @@ export const store = {
 
       // Response variable may have an optional correct.
       if ('correctResponse' in responseVariable) {
-        this.setResponseVariableCorrectResponse({
+        this.restoreResponseVariableCorrectResponseValue({
           identifier: responseVariable.identifier,
           value: responseVariable.correctResponse
         })
@@ -628,9 +628,18 @@ export const store = {
 
     // Found the response variable, update its value and state properties
     let declaration = this.state.responseDeclarations[rdIndex]
-    const value = this.restoreVariableValue(declaration, valueObject)
-    declaration.value = value
+    declaration.value = this.restoreVariableValue(declaration, valueObject)
     declaration.state = valueObject.state
+  },
+
+  restoreResponseVariableCorrectResponseValue (valueObject) {
+    let rdIndex = this.state.responseDeclarations.findIndex(rd => rd.identifier == valueObject.identifier)
+
+    if (rdIndex < 0) return
+
+    // Found the response variable, update its value and state properties
+    let declaration = this.state.responseDeclarations[rdIndex]
+    declaration.correctResponse = this.restoreVariableValue(declaration, valueObject)
   },
 
   restoreVariableValue (variableDeclaration, valueObject) {
