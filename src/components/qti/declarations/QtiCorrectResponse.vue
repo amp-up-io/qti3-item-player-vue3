@@ -81,7 +81,7 @@ export default {
 
             // Add the node if it has a proper base-type and field-identifier
             // Use field-identifier for the key.
-            if (node.isRecordFieldValue()) {
+            if (node.isRecordFieldValue() && !node.isNull()) {
               correctResponse.set(node.getFieldIdentifier(), new RecordField(node.getFieldIdentifier(), node.getBaseType(), node.getValue()))
             }
             break
@@ -100,6 +100,18 @@ export default {
             console.log('[CorrectResponse][Cardinality]: processChildren cardinality unhandled = ' + this.variableCardinality)
         }
       })
+
+      if (this.variableCardinality !== 'record') {
+        return correctResponse
+      }
+
+      // It's a record.  Test for odd correct response records with no fields.
+      if ((correctResponse !== null) && 
+          (correctResponse instanceof Map) &&
+          (correctResponse.size === 0)) {
+          // A record with no fields is null.
+        return null
+      }
 
       return correctResponse
     },
