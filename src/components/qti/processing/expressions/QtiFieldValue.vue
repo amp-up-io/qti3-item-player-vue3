@@ -125,7 +125,14 @@ export default {
           throw new QtiValidationException('Expression must be of cardinality="record"')
         }
         // The expression node is a record.  Get a base-type for this Field.
-        this.setBaseType(this.processFieldBaseType(node, expression.type.name))
+        const baseType = this.processFieldBaseType(node, expression.type.name)
+
+        // Display a warning if we can't determine a base-type
+        if (baseType === null) {
+          console.log('[QtiValidationWarning][FieldValue][Unable to determine base-type of this expression]')
+        }
+
+        this.setBaseType(baseType)
       })
     },
 
