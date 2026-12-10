@@ -129,7 +129,7 @@ export default {
 
         // Display a warning if we can't determine a base-type
         if (baseType === null) {
-          console.log('[QtiValidationWarning][FieldValue][Unable to determine base-type of this expression]')
+          console.log(`[QtiValidationWarning][FieldValue][${this.fieldIdentifier}][Unable to validate base-type]`)
         }
 
         this.setBaseType(baseType)
@@ -214,6 +214,8 @@ export default {
           return this.getValue()
         }
 
+        // Set the baseType at evaluation time.
+        this.setBaseType(fieldValue.getBaseType())
         this.setValue(fieldValue.getValue())
         console.log('[FieldValue][' + this.fieldIdentifier + ']', this.getValue())
         return this.getValue()
