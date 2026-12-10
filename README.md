@@ -4,8 +4,8 @@
 
 [![MIT License][license-shield]][license-url]
 
-<a href="https://site.imsglobal.org/certifications/amp-upio/amp-upio-qti-3-test-player" target="_blank">
-<img align="right" src="https://site.imsglobal.org/sites/default/files/media/images/logo_ims/1edtech_trusted-apps-certified.svg" width="187" height="200" border="1" alt="1EdTech Certified">
+<a href="https://site.imsglobal.org/certifications/amp-upio/amp-upio-qti-3-test-player" target="1edtech">
+<img align="right" src="https://site.imsglobal.org/sites/default/files/resize/content/1edtech-certified-150x150.png" width="150" height="150" border="1" alt="1EdTech Certified">
 </a>
 
 
