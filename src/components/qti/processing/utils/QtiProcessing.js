@@ -984,25 +984,6 @@ export default class QtiProcessing {
       }
 
       const valueMap = new Map()
-
-      /*
-      for (let [fieldIdentifier, fieldDefinition] of recordFieldMap) {
-        // Loop through all elements of the JSON record array.
-        for (let i=0; i<value.length; i++) {
-          if ((value[i].name !== undefined) && (value[i].base !== undefined)) {
-            // 
-            if (value[i].name === fieldIdentifier) {
-              // Record fields are always single cardinality
-              const fieldValue = this.baseValueFromPciJson(value[i].base, fieldDefinition.baseType, true)
-              const recordField = new RecordField(fieldIdentifier, fieldDefinition.baseType, fieldValue)
-              valueMap.set(fieldIdentifier, recordField)
-              break
-            }
-          }
-        }
-      }
-      */
-
       for (let i=0; i<value.length; i++) {
         if ((value[i].name !== undefined) && (value[i].base !== undefined) && (value[i].base !== null)) {
           // eslint-disable-next-line no-unused-vars
